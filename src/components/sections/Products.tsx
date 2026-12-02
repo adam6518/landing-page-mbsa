@@ -1,65 +1,116 @@
-import { ArrowUpRight, Fish, Package, Wheat } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 const products = [
-  { name: "Tempura Ikan", category: "Produk olahan ikan", kind: "fish" },
-  { name: "Tahu Bakso Ikan", category: "Produk olahan ikan", kind: "fish" },
-  { name: "Scallop Ikan", category: "Produk olahan ikan", kind: "fish" },
-  { name: "Drumstick", category: "Produk olahan", kind: "package" },
-  { name: "Fish Roll", category: "Produk olahan ikan", kind: "fish" },
-  { name: "Jagung Pipil", category: "Bahan pangan", kind: "grain" },
+  {
+    name: "Gurame",
+    category: "Produk Olahan Ikan",
+    image: "/images/products/gurame-1.png",
+  },
+  {
+    name: "Lele",
+    category: "Produk Olahan Ikan",
+    image: "/images/products/lele-4.png",
+  },
+  {
+    name: "Bawal Tawar",
+    category: "Produk Olahan Ikan",
+    image: "/images/products/bawaltawar-1.png",
+  },
+  {
+    name: "Kembung",
+    category: "Produk Olahan",
+    image: "/images/products/kembung-1.png",
+  },
+  {
+    name: "Bawal Putih",
+    category: "Produk Olahan Ikan",
+    image: "/images/products/bawalputih-2.png",
+  },
+  {
+    name: "Patin",
+    category: "Produk Olahan Ikan",
+    image: "/images/products/patin-4.png",
+  },
+  {
+    name: "Nila",
+    category: "Produk Olahan Ikan",
+    image: "/images/products/nila-1.png",
+  },
 ];
 
-function ProductIcon({ kind }: { kind: string }) {
-  if (kind === "grain") return <Wheat size={38} strokeWidth={1.25} />;
-  if (kind === "package") return <Package size={38} strokeWidth={1.25} />;
-  return <Fish size={38} strokeWidth={1.25} />;
+const whatsappNumber = "6288808975035";
+
+function getInquiryLink(productName: string) {
+  const message = `Halo PT. MBSA, saya ingin bertanya mengenai produk ${productName}. Mohon informasi katalog dan harga produk tersebut.`;
+
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export default function Products() {
-  const whatsapp =
-    "https://wa.me/6288808975035?text=" +
-    encodeURIComponent(
-      "Halo PT. MBSA, saya ingin meminta katalog produk dan informasi harga.",
-    );
+  const catalogLink = getInquiryLink("katalog produk MBSA");
 
   return (
     <section className="content-section products-section" id="produk">
       <div className="shell">
+        {/* Section Heading */}
         <div className="section-topline">
           <div className="section-heading">
             <span className="section-kicker">
               <span /> PRODUK PILIHAN
             </span>
+
             <h2>
-              Produk Pilihan untuk <em>Kebutuhan Industri & Pelayanan Anda.</em>
+              Produk Pilihan untuk
+              <em> Kebutuhan Industri & Pelayanan Anda.</em>
             </h2>
           </div>
+
           <p className="section-side-copy">
-            Mitra Boga Sejahtera Abadi menyediakan beragam produk segar
-            berkualitas yang sesuai dengan skala dan standar kualitas Industri.
+            Mitra Boga Sejahtera Abadi menyediakan beragam produk yang mendukung
+            kebutuhan pengadaan bahan pangan bisnis Anda.
           </p>
         </div>
 
+        {/* Product Grid */}
         <div className="product-grid">
           {products.map((product, index) => (
             <article className="product-tile" key={product.name}>
-              <div className={`product-art product-art-${index + 1}`}>
-                <span className="product-number">0{index + 1}</span>
-                <ProductIcon kind={product.kind} />
-                <span className="product-art-caption">
-                  MBSA · PRODUCT RANGE
-                </span>
-              </div>
+              <a
+                href={getInquiryLink(product.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="product-image-link"
+                aria-label={`Tanyakan produk ${product.name}`}
+              >
+                <div className="product-art">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 600px) 50vw, (max-width: 900px) 50vw, 33vw"
+                    className="product-image bg-white"
+                  />
+
+                  <span className="product-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+              </a>
+
               <div className="product-info">
                 <div>
                   <span className="product-category">{product.category}</span>
+
                   <h3>{product.name}</h3>
                 </div>
+
                 <a
-                  href={whatsapp}
+                  href={getInquiryLink(product.name)}
                   target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Tanyakan ${product.name} melalui WhatsApp`}
+                  rel="noopener noreferrer"
+                  aria-label={`Inquiry ${product.name}`}
+                  className="product-inquiry-button"
                 >
                   <ArrowUpRight size={19} />
                 </a>
@@ -68,21 +119,25 @@ export default function Products() {
           ))}
         </div>
 
+        {/* Catalog CTA */}
         <div className="catalog-cta">
           <div>
             <span className="note-label">
-              BUTUH INFORMASI LEBIH LANJUT ? HUBUNGI KAMI UNTUK INFORMASI
-              KATALOG PRODUK DAN HARGA PENAWARAN.
+              BUTUH INFORMASI LEBIH LANJUT? HUBUNGI KAMI UNTUK INFORMASI KATALOG
+              PRODUK DAN HARGA PENAWARAN.
             </span>
+
             <h3>Minta katalog dan penawaran produk.</h3>
           </div>
+
           <a
             className="button button-primary"
-            href={whatsapp}
+            href={catalogLink}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            Minta Katalog Lengkap <ArrowUpRight size={17} />
+            Minta Katalog Lengkap
+            <ArrowUpRight size={17} />
           </a>
         </div>
       </div>
