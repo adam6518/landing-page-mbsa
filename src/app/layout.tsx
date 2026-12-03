@@ -5,28 +5,26 @@ export const metadata: Metadata = {
   title: "PT. Mitra Boga Sejahtera Abadi | Mitra Pengadaan Bahan Pangan",
   description:
     "PT. Mitra Boga Sejahtera Abadi berkomitmen pada kualitas produk, pemantauan harga, dan layanan pengadaan untuk kebutuhan bisnis.",
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://ptmbsa.com"),
   openGraph: {
     title: "PT. Mitra Boga Sejahtera Abadi",
-    description:
-      "Mitra pengadaan bahan pangan untuk kebutuhan bisnis Anda.",
+    description: "Mitra pengadaan bahan pangan untuk kebutuhan bisnis Anda.",
     type: "website",
-    locale: "id_ID"
+    locale: "id_ID",
   },
   robots: {
-    index: false,
-    follow: false
-  }
+    index: true,
+    follow: true,
+  },
 };
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07345B"
+  themeColor: "#07345B",
 };
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {

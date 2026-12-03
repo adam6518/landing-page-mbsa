@@ -88,6 +88,7 @@ export default function Products() {
                     src={product.image}
                     alt={product.name}
                     fill
+                    unoptimized
                     sizes="(max-width: 600px) 50vw, (max-width: 900px) 50vw, 33vw"
                     className="product-image bg-white"
                   />
